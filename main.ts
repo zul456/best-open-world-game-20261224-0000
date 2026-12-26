@@ -19,6 +19,12 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// Lanternwild — Vale of the Seven Bells: an open-world adventure across a 3600x3600 vale.
+// Ring seven landmark bells travelling by foot, horse cart and boat; talk to NPCs, fight
+// shades, gather shards, and read the parchment map as day turns to night. This entrypoint
+// hands the static game in game/ plus screenshots/ to the make.fun dossier builder.
+const entryTitle = 'Lanternwild — Vale of the Seven Bells';
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
@@ -43,6 +49,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`${entryTitle}: dossier written to ${join(out, 'dossier.json')}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
